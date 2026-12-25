@@ -6,5 +6,5 @@ function youtubeCommand(command){yt.contentWindow.postMessage(JSON.stringify({ev
 document.getElementById("music").addEventListener("click",()=>{
   musicPlaying=!musicPlaying;
   youtubeCommand(musicPlaying?"playVideo":"pauseVideo");
-  document.getElementById("music").textContent=musicPlaying?"♫ أوقف الموسيقى":"♫ شغّل الموسيقى";
+  document.getElementById("music").textContent=musicPlaying?"♫ أوقف الموسيقى":"♫ شغّل نور العين";
 });
