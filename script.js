@@ -7,22 +7,17 @@ document.getElementById("think").addEventListener("click",()=>{answer.textConten
 function burst(){for(let i=0;i<22;i++){const h=document.createElement("span");h.className="heart";h.textContent=i%2?"♡":"♥";h.style.left=(Math.random()*100)+"%";h.style.fontSize=(15+Math.random()*20)+"px";h.style.animationDuration=(3+Math.random()*3)+"s";document.getElementById("hearts").appendChild(h);setTimeout(()=>h.remove(),6500)}}
 setInterval(()=>{const h=document.createElement("span");h.className="heart";h.textContent="♡";h.style.left=(Math.random()*100)+"%";h.style.fontSize=(12+Math.random()*14)+"px";h.style.animationDuration=(8+Math.random()*6)+"s";document.getElementById("hearts").appendChild(h);setTimeout(()=>h.remove(),15000)},1900);
 
-// Nour El Ein audio from Amr Diab's official website.
+
+// Visible audio player for Nour El Ein.
 const musicButton=document.getElementById("music");
 const loveAudio=document.getElementById("loveAudio");
 loveAudio.volume=0.65;
 musicButton.addEventListener("click",async()=>{
-  try {
-    if(loveAudio.paused) {
-      await loveAudio.play();
-      musicButton.textContent="♫ أوقف نور العين";
-    } else {
-      loveAudio.pause();
-      musicButton.textContent="♫ شغّل نور العين";
-    }
-  } catch(error) {
-    musicButton.textContent="تعذّر التشغيل — افتح مشغّل الأغنية";
-    loveAudio.controls=true;
-  }
+  if(loveAudio.paused){
+    try { await loveAudio.play(); }
+    catch(error){ musicButton.textContent="استخدم مشغّل الأغنية أسفل العنوان"; }
+  } else { loveAudio.pause(); }
 });
+loveAudio.addEventListener("play",()=>{musicButton.textContent="♫ إيقاف نور العين"});
+loveAudio.addEventListener("pause",()=>{musicButton.textContent="♫ شغّل نور العين"});
 loveAudio.addEventListener("ended",()=>{musicButton.textContent="♫ شغّل نور العين"});
